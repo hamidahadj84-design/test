@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+  <style>
+    :root {
+      --ink: #1d1b20;
+      --muted: #77727c;
+      --line: #e8e4eb;
+      --purple: #6f3ee8;
+      --purple-dark: #5d2dcc;
+      --wash: #faf8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(153, 118, 224, .12), transparent 22%),
+        radial-gradient(circle at 88% 82%, rgba(247, 183, 143, .16), transparent 24%),
+        #fbfafc;
+    }
+
+    .card {
+      width: min(480px, 100%);
+      padding: 44px 48px 40px;
+      background: rgba(255, 255, 255, .96);
+      border: 1px solid rgba(232, 228, 235, .85);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(58, 45, 75, .10);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 34px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: white;
+      background: linear-gradient(135deg, #7d50ed, #5531bd);
+      box-shadow: 0 7px 16px rgba(111, 62, 232, .22);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 7vw, 44px);
+      line-height: 1;
+      letter-spacing: -1.8px;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    form { display: grid; gap: 18px; }
+
+    .field { display: grid; gap: 8px; }
+
+    label {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 0 15px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: white;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input::placeholder { color: #aaa5af; }
+
+    input:focus {
+      border-color: #a98cf1;
+      box-shadow: 0 0 0 4px rgba(111, 62, 232, .09);
+    }
+
+    .password-wrap { position: relative; }
+
+    .password-wrap input { padding-right: 48px; }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #918c96;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .toggle-password:hover { background: var(--wash); color: var(--purple); }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .terms input {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--purple);
+    }
+
+    a { color: var(--purple-dark); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .submit {
+      height: 52px;
+      border: 0;
+      border-radius: 11px;
+      margin-top: 2px;
+      color: white;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--purple);
+      box-shadow: 0 10px 24px rgba(111, 62, 232, .22);
+      cursor: pointer;
+      transition: transform .15s, background .15s, box-shadow .15s;
+    }
+
+    .submit:hover { background: var(--purple-dark); transform: translateY(-1px); box-shadow: 0 13px 28px rgba(111, 62, 232, .28); }
+    .submit:active { transform: translateY(0); }
+
+    .signin {
+      margin: 22px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .message {
+      display: none;
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #315d42;
+      background: #edf8f1;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .card { padding: 32px 24px 28px; border-radius: 18px; }
+      .brand { margin-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand" aria-label="Nestly">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M7.5 15.5 12 7l4.5 8.5M9.5 12h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      Nestly
+    </div>
+
+    <h1>Create account</h1>
+    <p class="subtitle">Start your journey with us today.</p>
+
+    <form id="signupForm">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" placeholder="Create a strong password" autocomplete="new-password" minlength="8" required>
+          <button class="toggle-password" type="button" aria-label="Show password" aria-pressed="false">
+            <svg class="eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="terms">
+        <input type="checkbox" required>
+        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+      </label>
+
+      <button class="submit" type="submit">Create account</button>
+      <p class="message" id="message" role="status">Your account has been created!</p>
+    </form>
+
+    <p class="signin">Already have an account? <a href="file:///C:/Users/HP/programation/test.html">Sign in</a></p>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.toggle-password');
+    const password = document.querySelector('#password');
+
+    toggle.addEventListener('click', () => {
+      const isHidden = password.type === 'password';
+      password.type = isHidden ? 'text' : 'password';
+      toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      toggle.setAttribute('aria-pressed', String(isHidden));
+    });
+
+    document.querySelector('#signupForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const message = document.querySelector('#message');
+      message.style.display = 'block';
+      event.currentTarget.querySelector('.submit').textContent = 'Account created';
+    });
+  </script>
+</body>
+</html>
